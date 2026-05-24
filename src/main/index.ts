@@ -26,6 +26,14 @@ function createWindow(): void {
     mainWindow.show()
   })
 
+  mainWindow.on('focus', () => {
+    mainWindow.webContents.send('window-focus', true)
+  })
+
+  mainWindow.on('blur', () => {
+    mainWindow.webContents.send('window-focus', false)
+  })
+
   mainWindow.webContents.setWindowOpenHandler((details) => {
     shell.openExternal(details.url)
     return { action: 'deny' }

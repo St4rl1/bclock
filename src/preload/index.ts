@@ -5,7 +5,9 @@ import { electronAPI } from '@electron-toolkit/preload'
 const api = {
   minimize: () => ipcRenderer.send('window-minimize'),
   maximize: () => ipcRenderer.send('window-maximize'),
-  close: () => ipcRenderer.send('window-close')
+  close: () => ipcRenderer.send('window-close'),
+  onFocus: (callback: (focused: boolean) => void) =>
+    ipcRenderer.on('window-focus', (_, focused) => callback(focused))
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to
