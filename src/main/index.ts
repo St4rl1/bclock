@@ -10,12 +10,17 @@ function createWindow(): void {
     height: 670,
     show: false,
     autoHideMenuBar: true,
+    frame: false,
+    titleBarStyle: 'hidden',
+    roundedCorners: true,
     ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false
     }
   })
+
+  mainWindow.setMenuBarVisibility(false)
 
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
@@ -72,3 +77,16 @@ app.on('window-all-closed', () => {
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
+
+ipcMain.on('window-minimize', () => {
+  BrowserWindow.getFocusedWindow()?.minimize()
+})
+ipcMain.on('window-maximize', () => {
+  const win = BrowserWindow.getFocusedWindow()
+  if (win) {
+    win?.isMaximized() ? win.unmaximize() : win.maximize()
+  }
+})
+ipcMain.on('window-close', () => {
+  BrowserWindow.getFocusedWindow()?.close()
+})

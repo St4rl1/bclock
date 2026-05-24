@@ -1,5 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
 @import './base.css';
 
+* {
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: #282828;
+  color: #99999f;
+  padding: 0;
+  margin: 0;
+}
+
+nav {
+  -webkit-app-region: drag;
+  border: 1px solid #222222;
+  background: #1e1e1e;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.nav-buttons {
+  display: flex;
+  width: 80px;
+  height: 100%;
+  gap: 8px;
+  padding-left: 12px;
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+
+.nav-buttons > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  height: 14px;
+  width: 14px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.nav-buttons > button img {
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.nav-buttons:hover button img {
+  opacity: 1;
+}
+
+
+.close {
+  background: #ff5e57;
+  box-shadow: inset 0 0 0 1px #e0534c;
+}
+
+.minimize {
+  background: #ffbb2e;
+  box-shadow: inset 0 0 0 1px #e0a428;
+}
+
+.maximize {
+  background: #38c149;
+  box-shadow: inset 0 0 0 1px #31aa40;
+}
+
+.title {
+  user-select: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/*
 body {
   display: flex;
   align-items: center;
@@ -169,3 +252,4 @@ code {
     display: none;
   }
 }
+*/
