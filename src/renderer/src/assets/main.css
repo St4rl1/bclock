@@ -24,6 +24,8 @@ nav {
   border-top-right-radius: 10px;
 }
 
+/* --- Traffic lights --- */
+
 .traffic-lights-buttons {
   display: flex;
   width: 80px;
@@ -31,6 +33,7 @@ nav {
   gap: 8px;
   padding-left: 12px;
   align-items: center;
+  z-index: 150;
   -webkit-app-region: no-drag;
 }
 
@@ -60,38 +63,42 @@ nav {
   opacity: 1;
 }
 
-.traffic-lights-buttons:hover .close-inactive    {
-  background: #ff5e57;
-  box-shadow: inset 0 0 0 1px #e0534c;
-}
-.traffic-lights-buttons:hover .minimize-inactive {
-  background: #ffbb2e;
-  box-shadow: inset 0 0 0 1px #e0a428;
-}
-.traffic-lights-buttons:hover .maximize-inactive {
-  background: #38c149;
-  box-shadow: inset 0 0 0 1px #31aa40;
-}
-
 .close {
   background: #ff5e57;
   box-shadow: inset 0 0 0 1px #e0534c;
 }
-
 .minimize {
   background: #ffbb2e;
   box-shadow: inset 0 0 0 1px #e0a428;
 }
-
 .maximize {
   background: #38c149;
   box-shadow: inset 0 0 0 1px #31aa40;
 }
 
-.close-inactive, .minimize-inactive, .maximize-inactive {
+/* --- Unfocused --- */
+.unfocused .close,
+.unfocused .minimize,
+.unfocused .maximize {
   background: #4b4c4e;
   box-shadow: inset 0 0 0 1px #424345;
 }
+
+/* --- Unfocused + hover ---*/
+.unfocused .traffic-lights-buttons:hover .close {
+  background: #ff5e57;
+  box-shadow: inset 0 0 0 1px #e0534c;
+}
+.unfocused .traffic-lights-buttons:hover .minimize {
+  background: #ffbb2e;
+  box-shadow: inset 0 0 0 1px #e0a428;
+}
+.unfocused .traffic-lights-buttons:hover .maximize {
+  background: #38c149;
+  box-shadow: inset 0 0 0 1px #31aa40;
+}
+
+/* --- Nav buttons --- */
 
 .nav-buttons {
   user-select: none;
@@ -102,7 +109,6 @@ nav {
   border-radius: 6px;
   cursor: pointer;
   -webkit-app-region: no-drag;
-
   display: flex;
   height: 26px;
   overflow: hidden;
@@ -115,6 +121,7 @@ nav {
   cursor: pointer;
   height: 100%;
   padding: 0 10px;
+  transition: background 0.2s, color 0.2s;
 }
 
 .nav-buttons > button:not(:last-child) {
@@ -138,18 +145,449 @@ nav {
   border-radius: 4px;
 }
 
-.nav-buttons > button.inactive {
-  color: #5b5b5e;
-}
-
-.nav-buttons > button.active.inactive {
-  color: #99999f;
+.nav-buttons > button:has(+ button.active)::after {
+  display: none;
 }
 
 .nav-buttons:hover {
   background: #2c2c2e;
 }
 
-.nav-buttons > button:has(+ button.active)::after {
+/* --- Unfocused nav --- */
+.unfocused .nav-buttons > button {
+  color: #5b5b5e;
+}
+
+.unfocused .nav-buttons > button.active {
+  color: #99999f;
+}
+
+/* --- Add button --- */
+/*TODO make hover effect....*/
+
+.add-button {
+  margin-left: auto;
+  padding-right: 12px;
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+}
+
+.add-button > button {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.add-button > button img {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  transition: opacity 0.2s;
+}
+
+.add-button > button .icon-inactive { opacity: 0; }
+.add-button > button .icon-active   { opacity: 1; }
+
+.unfocused .add-button > button .icon-inactive { opacity: 1; }
+.unfocused .add-button > button .icon-active   { opacity: 0; }
+
+.unfocused .add-button > button:hover .icon-inactive { opacity: 0; }
+.unfocused .add-button > button:hover .icon-active   { opacity: 1; }
+
+/*
+ADD ALARM
+*/
+
+/* AddAlarm.css */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  top: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup {
+  background: #2c2c2e;
+  border: 1px solid #3a3a3c;
+  border-radius: 12px;
+  padding: 24px 28px;
+  width: 360px;
+  height: 360px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Time display */
+
+.time-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 68px;
+  margin-bottom: 24px;
+}
+
+.time {
+  background: #48484a;
+  border-radius: 8px;
+  padding: 6px 6px;
+  display: flex;
+  align-items: center;
+}
+
+.time input {
+  background: transparent;
+  border: none;
+  color: #f5f5f5;
+  font-size: 42px;
+  font-weight: 300;
+  font-family: "Inter", sans-serif;
+  width: 56px;
+  outline: none;
+  caret-color: transparent;
+  cursor: pointer;
+  -moz-appearance: textfield;
+  transition: 0.15s ease;
+}
+
+.time input:focus {
+  background: #ff9f0a;
+  border-radius: 6px;
+  box-shadow: 0 0 0 3px #ff9f0a;
+  color: #fff;
+}
+
+.time input::selection {
+  background: transparent;
+}
+
+.time input:first-child {
+  text-align: right;
+}
+
+.time input:last-child {
+  text-align: left;
+}
+
+.time input::-webkit-outer-spin-button,
+.time input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.time span {
+  color: #f5f5f5;
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Rows */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.row > span {
+  color: #c7c7cc;
+  font-size: 13px;
+  min-width: 56px;
+  text-align: right;
+}
+
+.row:nth-child(2) {
+  margin-bottom: 24px;
+}
+
+.row input[type="text"],
+.row input:not([type="number"]),
+.row select {
+  background: #48484a;
+  border: 1px solid #3a3a3c;
+  border-radius: 6px;
+  color: #c7c7cc;
+  font-size: 13px;
+  padding: 5px 10px;
+  flex: 1;
+  outline: none;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+}
+
+.row input::placeholder {
+  color: #8e8e93;
+}
+
+.row input:focus,
+.row select:focus {
+  border-color: #636366;
+}
+
+/* Days */
+
+.days {
+  display: flex;
+  gap: 2px;
+}
+
+.days button {
+  background: #48484a;
+  border-radius: 6px;
+  width: 25px;
+  height: 30px;
+  color: #ebebf5cc;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.days button.active {
+  background: #ff9f0a;
+  color: #fff;
+}
+
+/* Snooze */
+
+.snooze-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-left: 68px;
+  color: #c7c7cc;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.snooze-row input[type="checkbox"] {
   display: none;
+}
+
+.custom-checkbox {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #636366;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.custom-checkbox svg {
+  display: block;
+}
+
+.snooze-row:hover .custom-checkbox {
+  border-color: #ff9f0a;
+}
+
+.snooze-row input[type="checkbox"]:checked + .custom-checkbox {
+  background: #ff9f0a;
+  border-color: #ff9f0a;
+}
+
+
+/* Actions */
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.actions button {
+  background: #48484a;
+  border: 1px solid #3a3a3c;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 20px;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  transition: background 0.15s;
+}
+
+.actions button:hover {
+  background: hsl(240, 1.37%, 25.63%);
+}
+
+.actions button.save {
+  background: #ff9f0a;
+  color: #fff;
+  font-weight: 500;
+}
+
+.actions button.save:hover {
+  background: hsl(36.49, 100%, 41.96%);
+}
+
+/*
+alarms.tsx
+*/
+
+.alarm-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 1rem;
+}
+
+.alarm-card {
+  background: #3a3a3c;
+  border-radius: 12px;
+  padding: 16px 24px 14px;
+  color: #fff;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.alarm-time,
+.alarm-label,
+.alarm-repeat,
+.alarm-sound {
+  transition: color 0.2s ease;
+}
+
+.alarm-card.disabled .alarm-time,
+.alarm-card.disabled .alarm-label,
+.alarm-card.disabled .alarm-repeat,
+.alarm-card.disabled .alarm-sound {
+  color: #5b5b5e;
+}
+
+
+.alarm-time {
+  font-size: 40px;
+  font-weight: 300;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-top: 12px;
+
+}
+
+.alarm-label {
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.alarm-repeat {
+  font-size: 12px;
+  color: #99999f;
+  margin-top: 2px;
+}
+
+.alarm-sound {
+  font-size: 12px;
+  color: #99999f;
+  margin-top: 2px;
+}
+
+.alarm-card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.alarm-toggle {
+  width: 44px;
+  height: 26px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  background: rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+
+.alarm-toggle.on {
+  background: #ff9f0a;
+}
+
+.alarm-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.2s;
+}
+
+.alarm-toggle.on::after {
+  left: 20px;
+}
+
+.alarm-toggle.off::after {
+  left: 2px;
+}
+
+.alarm-delete {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 150;
+  -webkit-app-region: no-drag;
+}
+
+.alarm-delete > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  height: 14px;
+  width: 14px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.alarm-delete > button img {
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  color: white;
+  filter: invert(0%) sepia(96%) saturate(15%) hue-rotate(246deg) brightness(105%) contrast(105%);
+}
+
+
+.alarm-delete-button {
+  background: #969797;
+  box-shadow: inset 0 0 0 1px #848585;
+
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.alarm-card:hover .alarm-delete-button {
+  opacity: 1;
+  transition: opacity 0.2s ease;
 }

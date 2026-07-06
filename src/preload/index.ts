@@ -7,7 +7,11 @@ const api = {
   maximize: () => ipcRenderer.send('window-maximize'),
   close: () => ipcRenderer.send('window-close'),
   onFocus: (callback: (focused: boolean) => void) =>
-    ipcRenderer.on('window-focus', (_, focused) => callback(focused))
+    ipcRenderer.on('window-focus', (_, focused) => callback(focused)),
+  getAlarms: () => ipcRenderer.invoke('get-alarms'),
+  saveAlarms: (alarms) => ipcRenderer.invoke('save-alarms', alarms),
+  onAlarmsChanged: (callback: () => void) =>
+    ipcRenderer.on('alarms-changed', () => callback()),
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to

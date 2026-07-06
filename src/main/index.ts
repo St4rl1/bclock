@@ -1,7 +1,10 @@
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import icon from '../../resources/icon.png?asset'
+
+import Store from 'electron-store'
+
+const store = new Store()
 
 function createWindow(): void {
   // Create the browser window.
@@ -13,7 +16,7 @@ function createWindow(): void {
     frame: false,
     titleBarStyle: 'hidden',
     roundedCorners: true,
-    ...(process.platform === 'linux' ? { icon } : {}),
+    // icon: join(__dirname, '../../resources/icon.ico'),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false
@@ -60,6 +63,15 @@ app.whenReady().then(() => {
   // see https://github.com/alex8088/electron-toolkit/tree/master/packages/utils
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)
+  })
+
+  ipcMain.handle('get-alarms', () => {
+    return store.get('alarms', [])
+  })
+
+  ipcMain.handle('save-alarms', (_event, alarms) => {
+    store.set('alarms', alarms)
+    BrowserWindow.getAllWindows().forEach((w) => w.webContents.send('alarms-changed'))
   })
 
   // IPC test
